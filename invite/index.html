@@ -87,7 +87,7 @@ footer a{color:var(--muted);margin-right:14px}
   if (kind === "invite") {
     var code = id.toUpperCase();
     el("invite-code").textContent = code || "—";
-    el("open-invite").href = "bfb://friends";
+    el("open-invite").href = code ? "bfb://invite/" + encodeURIComponent(code) : "bfb://friends";
     el("copy").onclick = function () {
       if (navigator.clipboard && code) navigator.clipboard.writeText(code).then(function () { el("copy").textContent = "Copied ✓"; });
     };
