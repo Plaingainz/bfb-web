@@ -1,0 +1,32 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "CSXATMVK4N.app.bfb.battle",
+        "appIDs": [
+          "CSXATMVK4N.app.bfb.battle"
+        ],
+        "paths": [
+          "/invite/*",
+          "/duel/*"
+        ],
+        "components": [
+          {
+            "/": "/invite/*",
+            "comment": "Vervelenke"
+          },
+          {
+            "/": "/duel/*",
+            "comment": "Utfordringslenke"
+          }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": [
+      "CSXATMVK4N.app.bfb.battle"
+    ]
+  }
+}
