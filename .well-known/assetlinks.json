@@ -7,8 +7,7 @@
       "namespace": "android_app",
       "package_name": "app.bfb.battle",
       "sha256_cert_fingerprints": [
-        "REPLACE_WITH_GOOGLE_PLAY_APP_SIGNING_SHA256_FINGERPRINT",
-        "REPLACE_WITH_EAS_UPLOAD_KEY_SHA256_FINGERPRINT"
+        "95:65:81:67:32:60:D4:4D:06:77:70:41:70:1D:0B:4A:91:36:02:B1:3F:96:8C:7F:9D:28:1C:B1:64:B1:96:7F"
       ]
     }
   }
