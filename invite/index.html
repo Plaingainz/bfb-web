@@ -51,19 +51,19 @@ footer a{color:var(--muted);margin-right:14px}
 <section class="hero" id="invite" hidden>
 <div class="logo">🤝</div>
 <h1>You're invited to <b>BFB</b></h1>
-<p class="lead">A friend wants to battle you in quick 1v1 mini-games. Install the app and use this invite code – you'll both get a bonus when you start playing.</p>
+<p class="lead">A friend wants to battle you in quick 1v1 mini-games. Open or install BFB – the invite code is applied automatically, and you'll both get a bonus when you start playing.</p>
 <div class="card"><p class="muted">Invite code</p><div class="code" id="invite-code">—</div>
 <button class="btn ghost" id="copy" type="button">Copy code</button></div>
 <a class="btn gold" id="open-invite" href="bfb://friends">Open in BFB</a>
-<a class="btn ghost" href="/support#download">Get the app</a>
-<p class="muted">In the app: Friends → <i>Got an invite code?</i> → paste the code.</p>
+<a class="btn ghost get-app" href="/support#download">Get the app</a>
+<p class="muted">Installing first? Just open BFB afterwards on this phone (same Wi-Fi/network) – we'll find your invite. If it doesn't show up, go to Friends → <i>Got an invite code?</i> and paste the code.</p>
 </section>
 <section class="hero" id="duel" hidden>
 <div class="logo">⚔️</div>
 <h1>You've been <b>challenged</b>!</h1>
 <p class="lead">Someone challenged you to a duel in Best Friend Battle. Open it in the app to accept and make your move.</p>
 <a class="btn gold" id="open-duel" href="bfb://duels">Open duel in BFB</a>
-<a class="btn ghost" href="/support#download">Get the app</a>
+<a class="btn ghost get-app" href="/support#download">Get the app</a>
 </section>
 <section id="notfound" hidden>
 <h1>Page not found</h1>
@@ -82,8 +82,28 @@ footer a{color:var(--muted);margin-right:14px}
   var el = function (id) { return document.getElementById(id); };
   if (!m) { el("notfound").hidden = false; return; }
   var kind = m[1], id = m[2] || "";
+  var ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/i.test(ua), android = /Android/i.test(ua);
+  var inApp = /FBAN|FBAV|Instagram|Messenger|Snapchat|Line\/|GSA\/|Twitter|TikTok|musical_ly/i.test(ua);
+  var viewOnly = /[?&]view\b/.test(location.search);
+  var store = ios ? null : android ? null : null;
   document.title = (kind === "invite" ? "You're invited" : "Duel challenge") + " – Best Friend Battle";
   el(kind).hidden = false;
+  Array.prototype.forEach.call(document.querySelectorAll(".get-app"), function (a) { if (store) a.href = store; });
+
+  // Prøv å åpne appen med én gang. Android: intent-URL faller trygt tilbake til denne siden
+  // (?view=1) hvis appen mangler. iOS: Universal Links åpner appen før siden lastes; bare i
+  // innebygde nettlesere (Messenger, Instagram …) prøver vi skjemaet, ellers viser Safari en feil.
+  function autoOpen(path) {
+    if (viewOnly) return;
+    if (android) {
+      var back = location.origin + location.pathname + "?view=1";
+      location.replace("intent://" + path + "#Intent;scheme=bfb;package=app.bfb.battle;S.browser_fallback_url=" + encodeURIComponent(back) + ";end");
+    } else if (ios && inApp) {
+      location.href = "bfb://" + path;
+    }
+  }
+
   if (kind === "invite") {
     var code = id.toUpperCase();
     el("invite-code").textContent = code || "—";
@@ -92,10 +112,22 @@ footer a{color:var(--muted);margin-right:14px}
       if (navigator.clipboard && code) navigator.clipboard.writeText(code).then(function () { el("copy").textContent = "Copied ✓"; });
     };
     if (!code) el("copy").hidden = true;
+    var valid = /^[A-Z0-9]{8}$/.test(code);
+    // Utsatt vervelenke: husk klikket (kun saltet hash av nettet ditt, slettes etter 24 t) slik at
+    // appen finner koden selv etter installasjon – ingen kopiering eller inntasting.
+    if (valid && (ios || android)) {
+      try {
+        fetch("https://qrchepbariwglnhuxdzr.supabase.co/functions/v1/deferred-invite", {
+          method: "POST", keepalive: true, headers: { "content-type": "application/json" },
+          body: JSON.stringify({ action: "click", code: code, platform: ios ? "ios" : "android" })
+        }).catch(function () {});
+      } catch (e) {}
+      setTimeout(function () { autoOpen("invite/" + encodeURIComponent(code)); }, 350);
+    }
   } else {
     var deep = id ? "bfb://duel/" + encodeURIComponent(id) : "bfb://duels";
     el("open-duel").href = deep;
-    if (id && /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) && !/[?&]view\b/.test(location.search)) location.href = deep;
+    if (id) autoOpen("duel/" + encodeURIComponent(id));
   }
 })();
 </script>
