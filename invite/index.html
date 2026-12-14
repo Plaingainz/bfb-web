@@ -82,6 +82,10 @@ footer a{color:var(--muted);margin-right:14px}
   var el = function (id) { return document.getElementById(id); };
   if (!m) { el("notfound").hidden = false; return; }
   var kind = m[1], id = m[2] || "";
+  if (!id) {
+    var q = location.search.match(kind === "invite" ? /[?&]c=([A-Za-z0-9_-]{1,64})/ : /[?&]id=([A-Za-z0-9_-]{1,64})/);
+    if (q) id = q[1];
+  }
   var ua = navigator.userAgent;
   var ios = /iPhone|iPad|iPod/i.test(ua), android = /Android/i.test(ua);
   var inApp = /FBAN|FBAV|Instagram|Messenger|Snapchat|Line\/|GSA\/|Twitter|TikTok|musical_ly/i.test(ua);
@@ -97,7 +101,7 @@ footer a{color:var(--muted);margin-right:14px}
   function autoOpen(path) {
     if (viewOnly) return;
     if (android) {
-      var back = location.origin + location.pathname + "?view=1";
+      var back = location.origin + location.pathname + (location.search ? location.search + "&view=1" : "?view=1");
       location.replace("intent://" + path + "#Intent;scheme=bfb;package=app.bfb.battle;S.browser_fallback_url=" + encodeURIComponent(back) + ";end");
     } else if (ios && inApp) {
       location.href = "bfb://" + path;
