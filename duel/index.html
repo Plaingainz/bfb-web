@@ -91,9 +91,15 @@ footer a{color:var(--muted);margin-right:14px}
   var inApp = /FBAN|FBAV|Instagram|Messenger|Snapchat|Line\/|GSA\/|Twitter|TikTok|musical_ly/i.test(ua);
   var viewOnly = /[?&]view\b/.test(location.search);
   var store = ios ? null : android ? null : null;
+  // Vervesporing (kampanje): «Get the app» på invitasjonssiden går via /get med ct=invite (App Store
+  // Connect → App Analytics → Campaigns) og utm_source=invite (Play Console → Acquisition, via referrer).
+  // /get sender ct videre til App Store, hele spørringen som referrer til Google Play, og åpner bare
+  // butikker som er live. Vervekoden (c=) følger med, så appen finner den også etter installasjon.
+  var inviteCode = kind === "invite" && /^[A-Za-z0-9]{8}$/.test(id) ? id.toUpperCase() : "";
+  if (kind === "invite") store = "/get/" + "?" + (inviteCode ? "c=" + inviteCode + "&" : "") + "ct=invite&utm_source=invite&utm_medium=referral&utm_campaign=invite";
   document.title = (kind === "invite" ? "You're invited" : "Duel challenge") + " – Best Friend Battle";
   el(kind).hidden = false;
-  Array.prototype.forEach.call(document.querySelectorAll(".get-app"), function (a) { if (store) a.href = store; });
+  Array.prototype.forEach.call(document.querySelectorAll("#" + kind + " .get-app"), function (a) { if (store) a.href = store; });
 
   // Prøv å åpne appen med én gang. Android: intent-URL faller trygt tilbake til denne siden
   // (?view=1) hvis appen mangler. iOS: Universal Links åpner appen før siden lastes; bare i
