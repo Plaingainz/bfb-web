@@ -10,6 +10,7 @@
 <style>
 :root{color-scheme:dark;--bg:#0B0B1A;--card:#15152B;--line:#2A2A4A;--text:#F4F4FF;--muted:#A9A9C8;--gold:#FFC94D;--cyan:#3DE8FF;--pink:#FF4FD8}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#2A1450 0%,var(--bg) 60%);color:var(--text);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh}
 main{max-width:520px;margin:0 auto;padding:12vh 24px 48px;text-align:center}
 .logo{font-size:56px;font-weight:900;letter-spacing:4px;background:linear-gradient(90deg,var(--pink),var(--gold),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -79,6 +80,17 @@ footer{margin-top:40px;font-size:14px;color:var(--muted)}footer a{color:var(--mu
     }
   }
 
+  // Knappene lages alltid (også på mobil), så siden har noe å trykke på hvis viderekoblingen
+  // ikke slår til eller brukeren kommer tilbake fra butikken. Egen plattform først.
+  var buttons = el("buttons");
+  function button(href, text) {
+    var a = document.createElement("a");
+    a.className = "btn"; a.href = href; a.textContent = text;
+    buttons.appendChild(a);
+  }
+  var iosBtn = function () { if (IOS_LIVE) button(appStoreUrl, "Download for iPhone (App Store)"); };
+  var androidBtn = function () { if (ANDROID_LIVE) button(playUrl, "Download for Android (Google Play)"); };
+  if (android) { androidBtn(); iosBtn(); } else { iosBtn(); androidBtn(); }
   function go(url) { setTimeout(function () { location.replace(url); }, 150); }
   if (ios && IOS_LIVE) {
     return go(inApp ? appStoreUrl.replace(/^https:/, "itms-apps:") : appStoreUrl);
@@ -90,16 +102,6 @@ footer{margin-top:40px;font-size:14px;color:var(--muted)}footer a{color:var(--mu
     }
     return go(playUrl);
   }
-
-  // PC/Mac, eller en butikk som ikke er åpen ennå: knapper for de butikkene som er åpne.
-  var buttons = el("buttons");
-  function button(href, text) {
-    var a = document.createElement("a");
-    a.className = "btn"; a.href = href; a.textContent = text;
-    buttons.appendChild(a);
-  }
-  if (IOS_LIVE) button(appStoreUrl, "Download for iPhone (App Store)");
-  if (ANDROID_LIVE) button(playUrl, "Download for Android (Google Play)");
   if (!IOS_LIVE || !ANDROID_LIVE) el("soon").hidden = false;
   if (!IOS_LIVE && !ANDROID_LIVE) el("lead").textContent = "1v1 duels with your best friends. Coming soon to iPhone and Android.";
 })();
