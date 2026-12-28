@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Memory spill for to på nett – regler | Best Friend Battle</title>
+<meta name="description" content="Memory som 1-mot-1-duell: snu to kort, finn par og behold turen. Tre brettstørrelser. Spill på nett mot en venn fra hver deres telefon, eller mot datamaskinen.">
+<link rel="canonical" href="https://bestfriendbattle.com/no/spill/memory/">
+<link rel="alternate" hreflang="en" href="https://bestfriendbattle.com/games/memory/">
+<link rel="alternate" hreflang="no" href="https://bestfriendbattle.com/no/spill/memory/">
+<link rel="alternate" hreflang="x-default" href="https://bestfriendbattle.com/games/memory/">
+<meta name="apple-itunes-app" content="app-id=6846413803">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Memory spill for to på nett – regler | Best Friend Battle">
+<meta property="og:description" content="Memory som 1-mot-1-duell: snu to kort, finn par og behold turen. Tre brettstørrelser. Spill på nett mot en venn fra hver deres telefon, eller mot datamaskinen.">
+<meta property="og:url" content="https://bestfriendbattle.com/no/spill/memory/">
+<meta property="og:image" content="https://bestfriendbattle.com/img/bfb-og.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="Best Friend Battle (BFB) logo">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="Best Friend Battle">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0B1A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚔️%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/img/bfb-icon-512.png">
+<style>
+:root{color-scheme:dark;--bg:#0B0B1A;--card:#15152B;--line:#2A2A4A;--text:#F4F4FF;--muted:#A9A9C8;--purple:#B266FF;--gold:#FFC94D;--cyan:#3DE8FF}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#2A1450 0%,var(--bg) 60%);color:var(--text);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+main{max-width:780px;margin:0 auto;padding:28px 20px 72px}
+nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:28px}
+nav .brand{font-weight:800;letter-spacing:.5px;color:var(--text);text-decoration:none}
+nav .brand span{color:var(--gold)}
+nav .links a{color:var(--muted);text-decoration:none;margin-left:14px;font-size:15px}
+nav .links a:hover{color:var(--text)}
+a{color:var(--cyan)}
+h1{font-size:34px;line-height:1.15;margin:8px 0 14px}
+h2{font-size:22px;margin:36px 0 8px;color:var(--gold)}
+h3{font-size:18px;margin:22px 0 6px}
+p,li{color:#DCDCF0}
+.muted{color:var(--muted);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0}
+.hero{text-align:center;padding:40px 0 10px}
+.logo{font-size:64px;line-height:1;filter:drop-shadow(0 0 18px rgba(178,102,255,.6))}
+.hero h1{font-size:44px;margin-top:14px}
+.hero h1 b{color:var(--gold)}
+.lead{font-size:20px;color:var(--muted);max-width:560px;margin:0 auto 26px}
+.btn{display:inline-block;padding:14px 24px;border-radius:14px;background:var(--purple);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 0 24px rgba(178,102,255,.45);margin:6px}
+.btn.gold{background:var(--gold);color:#1A1200;box-shadow:0 0 24px rgba(255,201,77,.35)}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);box-shadow:none;color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.code{font:800 34px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:6px;color:var(--gold);text-align:center;margin:10px 0 4px;word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer a{color:var(--muted);margin-right:14px}
+
+nav .links a.lang{color:var(--gold)}
+.badges{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:18px 0}
+.badge{display:inline-flex;align-items:center;gap:10px;min-width:180px;padding:9px 18px;border-radius:12px;background:#000;border:1.5px solid #A6A6A6;color:#fff;text-decoration:none;line-height:1.1}
+.badge:hover,.badge:focus-visible{border-color:var(--cyan)}
+.badge svg{flex:none;width:26px;height:26px;fill:#fff}
+.badge small{display:block;font-size:11px;letter-spacing:.3px}
+.badge b{display:block;font-size:20px;font-weight:700}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:18px 0;padding:0;list-style:none}
+.games a{display:block;height:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--text);text-decoration:none}
+.games a:hover,.games a:focus-visible{border-color:var(--cyan)}
+.games .ic{font-size:28px;line-height:1}
+.games b{display:block;margin-top:6px}
+.games span{display:block;color:var(--muted);font-size:14px;line-height:1.4;margin-top:4px}
+.crumbs{font-size:14px;color:var(--muted);margin:0 0 6px}
+.crumbs a{color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:15px}
+.facts b{display:block;color:var(--gold);font-size:13px;text-transform:uppercase;letter-spacing:.4px}
+.cta{text-align:center}
+main{overflow-wrap:break-word}
+@media (max-width:420px){.hero h1{font-size:34px}h1{font-size:28px}.lead{font-size:18px}nav .links a{margin-left:10px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Forside", "item": "https://bestfriendbattle.com/no/"}, {"@type": "ListItem", "position": 2, "name": "Spill", "item": "https://bestfriendbattle.com/no/spill/"}, {"@type": "ListItem", "position": 3, "name": "Memory", "item": "https://bestfriendbattle.com/no/spill/memory/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Best Friend Battle", "alternateName": "BFB", "description": "Raske 1-mot-1-spill med vennene dine: sjakk, dam, biljard, dart, minigolf, kinasjakk og 6 til. Turbaserte dueller over nett fra hver deres telefon, eller spill alene mot datamaskinen.", "applicationCategory": "GameApplication", "operatingSystem": "iOS, Android", "image": "https://bestfriendbattle.com/img/bfb-icon-512.png", "url": "https://bestfriendbattle.com/no/", "inLanguage": ["en", "nb", "sv", "da", "fi", "de"], "installUrl": ["https://apps.apple.com/app/id6846413803", "https://play.google.com/store/apps/details?id=app.bfb.battle"], "sameAs": ["https://apps.apple.com/app/id6846413803", "https://play.google.com/store/apps/details?id=app.bfb.battle"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Hvor flink er datamaskinen i memory?", "acceptedAnswer": {"@type": "Answer", "text": "På vanskelig husker den alle kortene den har sett; på medium og lett glemmer den en stor del."}}]}</script>
+</head>
+<body>
+<main>
+<nav><a class="brand" href="/no/">⚔️ BFB <span>·</span> Best Friend Battle</a>
+<div class="links"><a href="/no/spill/">Spill</a><a href="/support">Hjelp</a><a class="lang" href="/games/memory/" hreflang="en" lang="en" title="Read in English">English</a></div></nav>
+
+<p class="crumbs"><a href="/no/">Forside</a> › <a href="/no/spill/">Spill</a> › Memory</p>
+<h1>Memory – parspillet for to</h1>
+<p class="lead" style="margin-left:0">Memory i BFB er det klassiske parspillet som en 1-mot-1-duell. Snu to kort, husk hva du så, og samle flere par enn motstanderen – på nett mot en venn fra hver deres telefon, eller mot datamaskinen.</p>
+<div class="facts"><div><b>Brett</b>8, 10 eller 12 par</div><div><b>Seier</b>flest par</div><div><b>Alene</b>mot datamaskinen, 3 nivåer</div><div><b>Duell</b>turbasert over nett, hver sin telefon</div></div>
+<h2>Brett</h2>
+<p>Velg Brett 1 (4×4, 8 par), Brett 2 (4×5, 10 par) eller Brett 3 (4×6, 12 par). Alle kortene ligger med baksiden opp.</p>
+<h2>En tur</h2>
+<ul><li>Snu to kort.</li><li>Er de like, får du paret og <b>går igjen</b>.</li><li>Er de ulike, snus de tilbake, og turen går over.</li></ul>
+<h2>Seier</h2>
+<p>Når alle parene er funnet, vinner den med flest par. Ved like mange par vinner den med færrest bom; er også det likt, blir det uavgjort.</p>
+<h2>Slik spiller du i BFB</h2>
+<ol>
+<li>Last ned Best Friend Battle på iPhone eller Android og åpne appen.</li>
+<li>Velg <b>Memory</b> i spillisten.</li>
+<li>Velg <b>Spill alene mot datamaskinen</b> og nivå: lett, medium eller vanskelig – en øvingskamp på telefonen din, uten coins og topplistepoeng.</li>
+<li>Eller utfordre en venn fra vennelisten, eller få en tilfeldig motstander. Motstanderen spiller på sin egen telefon; dere bytter på å gjøre trekk, og du har opptil 72 timer på hvert trekk.</li>
+<li>Trykk på to kort for å snu dem. Følg med på motstanderens bom – de viser deg kort også.</li>
+</ol>
+<div class="cta"><div class="badges"><a class="badge" href="https://apps.apple.com/app/id6846413803" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg><span><small>Last ned fra</small><b>App Store</b></span></a><a class="badge" href="https://play.google.com/store/apps/details?id=app.bfb.battle" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.4.7-.4 1.2v18c0 .5.1.9.4 1.2l10-10.2-10-10.2zm11 9.2 2.9-2.9L5.1 1.1c-.4-.2-.8-.3-1.1-.2l10.6 10.1zm0 2-10.6 10.1c.3.1.7 0 1.1-.2l12.4-7-2.9-2.9zm6.6-3-3 -1.7-3.2 3.2 3.2 3.2 3-1.7c.9-.5.9-1.7 0-2.1z"/></svg><span><small>Last ned på</small><b>Google Play</b></span></a></div></div>
+<h2>Spørsmål</h2>
+<h3>Hvor flink er datamaskinen i memory?</h3>
+<p>På vanskelig husker den alle kortene den har sett; på medium og lett glemmer den en stor del.</p>
+<h2>Flere spill i BFB</h2>
+<ul class="games">
+<li><a href="/no/spill/sjakk/"><span class="ic" aria-hidden="true">♟️</span><b>Sjakk</b><span>Ekte sjakk med alle reglene. Sett kongen matt.</span></a></li>
+<li><a href="/no/spill/dam/"><span class="ic" aria-hidden="true">⛀</span><b>Dam</b><span>Klassisk dam på 8×8. Slå alt, bli dam.</span></a></li>
+<li><a href="/no/spill/biljard/"><span class="ic" aria-hidden="true">🎱</span><b>Biljard</b><span>Seks baller, seks hull. Senk flest.</span></a></li>
+<li><a href="/no/spill/dart/"><span class="ic" aria-hidden="true">🎯</span><b>Dart</b><span>Fra 301 til null. Treff nøyaktig.</span></a></li>
+<li><a href="/no/spill/4-pa-rad/"><span class="ic" aria-hidden="true">🔴</span><b>3, 4, 5 på rad</b><span>Velg 3, 4 eller 5 på rad. Blokker og vinn.</span></a></li>
+<li><a href="/no/spill/ultimate-bondesjakk/"><span class="ic" aria-hidden="true">⭕</span><b>Ultimate bondesjakk</b><span>Ni brett. Ett mestertrekk.</span></a></li>
+<li><a href="/no/spill/kinasjakk/"><span class="ic" aria-hidden="true">⭐</span><b>Kinasjakk</b><span>Hopp deg over brettet først.</span></a></li>
+<li><a href="/no/spill/snake/"><span class="ic" aria-hidden="true">🐍</span><b>Snake</b><span>Spis, voks, ikke krasj. Alene eller 1 mot 1.</span></a></li>
+<li><a href="/no/spill/bueskyting/"><span class="ic" aria-hidden="true">🏹</span><b>Bueskyting</b><span>Én pil per runde. Ren presisjon.</span></a></li>
+<li><a href="/no/spill/tankduell/"><span class="ic" aria-hidden="true">💥</span><b>Stridsvogn-duell</b><span>Vinkel, kraft og vind. Treff den andre vognen.</span></a></li>
+<li><a href="/no/spill/minigolf/"><span class="ic" aria-hidden="true">⛳</span><b>Minigolf</b><span>Vinkle. Tre gjennom. Senk den.</span></a></li>
+</ul>
+
+<footer>
+<a href="/privacy">Personvern (engelsk)</a><a href="/terms">Vilkår (engelsk)</a><a href="/support">Hjelp</a><a href="/delete-account">Slett konto</a><a href="https://bbyself.com/en/custom-development">Laget av BBySelf – få din egen app</a>
+<p>Tim Enersen (enkeltpersonforetak), org.nr. 922660476, Norway · <a href="mailto:tim.app.maria@gmail.com">tim.app.maria@gmail.com</a></p>
+</footer>
+</main>
+</body>
+</html>

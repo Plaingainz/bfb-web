@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Play chess online with friends – chess rules | Best Friend Battle</title>
+<meta name="description" content="Play chess online against a friend on your own phones, or against the computer on three levels. Full chess rules: castling, en passant, promotion, checkmate and draws.">
+<link rel="canonical" href="https://bestfriendbattle.com/games/chess/">
+<link rel="alternate" hreflang="en" href="https://bestfriendbattle.com/games/chess/">
+<link rel="alternate" hreflang="no" href="https://bestfriendbattle.com/no/spill/sjakk/">
+<link rel="alternate" hreflang="x-default" href="https://bestfriendbattle.com/games/chess/">
+<meta name="apple-itunes-app" content="app-id=6846413803">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Play chess online with friends – chess rules | Best Friend Battle">
+<meta property="og:description" content="Play chess online against a friend on your own phones, or against the computer on three levels. Full chess rules: castling, en passant, promotion, checkmate and draws.">
+<meta property="og:url" content="https://bestfriendbattle.com/games/chess/">
+<meta property="og:image" content="https://bestfriendbattle.com/img/bfb-og.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="Best Friend Battle (BFB) logo">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="nb_NO">
+<meta property="og:site_name" content="Best Friend Battle">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0B1A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚔️%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/img/bfb-icon-512.png">
+<style>
+:root{color-scheme:dark;--bg:#0B0B1A;--card:#15152B;--line:#2A2A4A;--text:#F4F4FF;--muted:#A9A9C8;--purple:#B266FF;--gold:#FFC94D;--cyan:#3DE8FF}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#2A1450 0%,var(--bg) 60%);color:var(--text);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+main{max-width:780px;margin:0 auto;padding:28px 20px 72px}
+nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:28px}
+nav .brand{font-weight:800;letter-spacing:.5px;color:var(--text);text-decoration:none}
+nav .brand span{color:var(--gold)}
+nav .links a{color:var(--muted);text-decoration:none;margin-left:14px;font-size:15px}
+nav .links a:hover{color:var(--text)}
+a{color:var(--cyan)}
+h1{font-size:34px;line-height:1.15;margin:8px 0 14px}
+h2{font-size:22px;margin:36px 0 8px;color:var(--gold)}
+h3{font-size:18px;margin:22px 0 6px}
+p,li{color:#DCDCF0}
+.muted{color:var(--muted);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0}
+.hero{text-align:center;padding:40px 0 10px}
+.logo{font-size:64px;line-height:1;filter:drop-shadow(0 0 18px rgba(178,102,255,.6))}
+.hero h1{font-size:44px;margin-top:14px}
+.hero h1 b{color:var(--gold)}
+.lead{font-size:20px;color:var(--muted);max-width:560px;margin:0 auto 26px}
+.btn{display:inline-block;padding:14px 24px;border-radius:14px;background:var(--purple);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 0 24px rgba(178,102,255,.45);margin:6px}
+.btn.gold{background:var(--gold);color:#1A1200;box-shadow:0 0 24px rgba(255,201,77,.35)}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);box-shadow:none;color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.code{font:800 34px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:6px;color:var(--gold);text-align:center;margin:10px 0 4px;word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer a{color:var(--muted);margin-right:14px}
+
+nav .links a.lang{color:var(--gold)}
+.badges{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:18px 0}
+.badge{display:inline-flex;align-items:center;gap:10px;min-width:180px;padding:9px 18px;border-radius:12px;background:#000;border:1.5px solid #A6A6A6;color:#fff;text-decoration:none;line-height:1.1}
+.badge:hover,.badge:focus-visible{border-color:var(--cyan)}
+.badge svg{flex:none;width:26px;height:26px;fill:#fff}
+.badge small{display:block;font-size:11px;letter-spacing:.3px}
+.badge b{display:block;font-size:20px;font-weight:700}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:18px 0;padding:0;list-style:none}
+.games a{display:block;height:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--text);text-decoration:none}
+.games a:hover,.games a:focus-visible{border-color:var(--cyan)}
+.games .ic{font-size:28px;line-height:1}
+.games b{display:block;margin-top:6px}
+.games span{display:block;color:var(--muted);font-size:14px;line-height:1.4;margin-top:4px}
+.crumbs{font-size:14px;color:var(--muted);margin:0 0 6px}
+.crumbs a{color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:15px}
+.facts b{display:block;color:var(--gold);font-size:13px;text-transform:uppercase;letter-spacing:.4px}
+.cta{text-align:center}
+main{overflow-wrap:break-word}
+@media (max-width:420px){.hero h1{font-size:34px}h1{font-size:28px}.lead{font-size:18px}nav .links a{margin-left:10px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bestfriendbattle.com/"}, {"@type": "ListItem", "position": 2, "name": "Games", "item": "https://bestfriendbattle.com/games/"}, {"@type": "ListItem", "position": 3, "name": "Chess", "item": "https://bestfriendbattle.com/games/chess/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Best Friend Battle", "alternateName": "BFB", "description": "Quick 1v1 games with your friends: chess, checkers, pool, darts, mini golf, Chinese checkers and 6 more. Turn-based online duels from your own phones, or play solo against the computer.", "applicationCategory": "GameApplication", "operatingSystem": "iOS, Android", "image": "https://bestfriendbattle.com/img/bfb-icon-512.png", "url": "https://bestfriendbattle.com/", "inLanguage": ["en", "nb", "sv", "da", "fi", "de"], "installUrl": ["https://apps.apple.com/app/id6846413803", "https://play.google.com/store/apps/details?id=app.bfb.battle"], "sameAs": ["https://apps.apple.com/app/id6846413803", "https://play.google.com/store/apps/details?id=app.bfb.battle"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I play chess against the computer?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose Play solo vs the computer and pick Easy, Medium or Hard. Easy plays loosely, Hard calculates several moves ahead."}}, {"@type": "Question", "name": "Do we need to be online at the same time?", "acceptedAnswer": {"@type": "Answer", "text": "No. Chess duels are turn-based: you make your move when you like, and your friend answers from their own phone when they are ready, within 72 hours per move."}}, {"@type": "Question", "name": "Is there automatic queen promotion?", "acceptedAnswer": {"@type": "Answer", "text": "No. When a pawn reaches the last row you choose a queen, rook, bishop or knight."}}]}</script>
+</head>
+<body>
+<main>
+<nav><a class="brand" href="/">⚔️ BFB <span>·</span> Best Friend Battle</a>
+<div class="links"><a href="/games/">Games</a><a href="/support">Support</a><a class="lang" href="/no/spill/sjakk/" hreflang="no" lang="nb" title="Les på norsk">Norsk</a></div></nav>
+
+<p class="crumbs"><a href="/">Home</a> › <a href="/games/">Games</a> › Chess</p>
+<h1>Chess online with friends – rules and how to play</h1>
+<p class="lead" style="margin-left:0">Chess in Best Friend Battle is the real game with the full set of rules. Play a turn-based chess duel online with a friend – each of you on your own phone – or practise alone against the computer.</p>
+<div class="facts"><div><b>Board</b>8×8, 16 pieces each</div><div><b>Goal</b>checkmate</div><div><b>Solo</b>vs computer, 3 levels</div><div><b>Duel</b>turn-based online, own phones</div></div>
+<h2>The goal</h2>
+<p>Put the opposing king in <b>checkmate</b>: the king is attacked and there is no legal move that saves it. White moves first; in a duel the player who starts has White, and against the computer you choose White, Black or random.</p>
+<h2>How the pieces move</h2>
+<ul><li><b>King</b> – one square in any direction.</li><li><b>Queen</b> – any number of squares in a straight line or diagonal.</li><li><b>Rook</b> – any number of squares along a row or column.</li><li><b>Bishop</b> – any number of squares diagonally.</li><li><b>Knight</b> – an L-shape (two squares, then one to the side), and it can jump over pieces.</li><li><b>Pawn</b> – one square forward (two from its starting square) and captures one square diagonally forward.</li></ul><p>A move that leaves your own king in check is not allowed – the app only marks legal squares.</p>
+<h2>Special moves</h2>
+<ul><li><b>Castling</b> (kingside and queenside): the king and the rook must not have moved, the squares between them must be empty, and the king may not start in, pass through or land on an attacked square.</li><li><b>En passant</b>: a pawn that moves two squares can be captured by an enemy pawn as if it had moved only one – on the very next move only.</li><li><b>Promotion</b>: a pawn that reaches the last row becomes a queen, rook, bishop or knight – you choose.</li></ul>
+<h2>Draws</h2>
+<p>These end the game as a draw automatically: <b>stalemate</b> (the player to move has no legal move and is not in check), <b>insufficient material</b> (for example king against king, or king and one bishop or knight against king), the same position <b>five times</b>, and the <b>75-move rule</b>.</p><p>You can claim a draw with the <i>Claim draw</i> button when the same position has appeared <b>three times</b> or after <b>50 moves</b> without a capture or a pawn move. You can also offer a draw together with your move; your opponent accepts, or declines by simply playing on.</p>
+<h2>Time</h2>
+<p>There is no chess clock. In an online duel you have up to 72 hours per move, so a game can be played over a day or a week. You can also resign.</p>
+<h2>How to play it in BFB</h2>
+<ol>
+<li>Download Best Friend Battle on your iPhone or Android phone and open it.</li>
+<li>Choose <b>Chess</b> in the game list.</li>
+<li>Pick <b>Play solo vs the computer</b> and choose Easy, Medium or Hard – a practice match on your phone, without coins or leaderboard points.</li>
+<li>Or challenge a friend from your friends list, or get a random opponent. Your opponent plays on their own phone; you take turns, and you have up to 72 hours for each move.</li>
+<li>Tap a piece, then one of the marked squares. Chess duels need a recent version of the app on both phones.</li>
+</ol>
+<div class="cta"><div class="badges"><a class="badge" href="https://apps.apple.com/app/id6846413803" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg><span><small>Download on the</small><b>App Store</b></span></a><a class="badge" href="https://play.google.com/store/apps/details?id=app.bfb.battle" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.4.7-.4 1.2v18c0 .5.1.9.4 1.2l10-10.2-10-10.2zm11 9.2 2.9-2.9L5.1 1.1c-.4-.2-.8-.3-1.1-.2l10.6 10.1zm0 2-10.6 10.1c.3.1.7 0 1.1-.2l12.4-7-2.9-2.9zm6.6-3-3 -1.7-3.2 3.2 3.2 3.2 3-1.7c.9-.5.9-1.7 0-2.1z"/></svg><span><small>Get it on</small><b>Google Play</b></span></a></div></div>
+<h2>Questions</h2>
+<h3>Can I play chess against the computer?</h3>
+<p>Yes. Choose Play solo vs the computer and pick Easy, Medium or Hard. Easy plays loosely, Hard calculates several moves ahead.</p>
+<h3>Do we need to be online at the same time?</h3>
+<p>No. Chess duels are turn-based: you make your move when you like, and your friend answers from their own phone when they are ready, within 72 hours per move.</p>
+<h3>Is there automatic queen promotion?</h3>
+<p>No. When a pawn reaches the last row you choose a queen, rook, bishop or knight.</p>
+<h2>More games in BFB</h2>
+<ul class="games">
+<li><a href="/games/checkers/"><span class="ic" aria-hidden="true">⛀</span><b>Checkers</b><span>Classic 8×8 checkers. Jump them all, get crowned.</span></a></li>
+<li><a href="/games/pool/"><span class="ic" aria-hidden="true">🎱</span><b>Pool Battle</b><span>Six balls, six pockets. Sink the most.</span></a></li>
+<li><a href="/games/darts/"><span class="ic" aria-hidden="true">🎯</span><b>Darts</b><span>From 301 to zero. Finish exactly.</span></a></li>
+<li><a href="/games/four-in-a-row/"><span class="ic" aria-hidden="true">🔴</span><b>3, 4, 5 in a Row</b><span>Pick 3, 4 or 5 in a row. Block and win.</span></a></li>
+<li><a href="/games/ultimate-tic-tac-toe/"><span class="ic" aria-hidden="true">⭕</span><b>Ultimate Tic-Tac-Toe</b><span>Nine boards. One master move.</span></a></li>
+<li><a href="/games/chinese-checkers/"><span class="ic" aria-hidden="true">⭐</span><b>Chinese Checkers</b><span>Hop across the star first.</span></a></li>
+<li><a href="/games/memory/"><span class="ic" aria-hidden="true">🃏</span><b>Memory Match</b><span>Remember. Match. Steal the turn.</span></a></li>
+<li><a href="/games/snake/"><span class="ic" aria-hidden="true">🐍</span><b>Snake</b><span>Eat, grow, don&#x27;t crash. Solo or 1v1.</span></a></li>
+<li><a href="/games/archery/"><span class="ic" aria-hidden="true">🏹</span><b>Archery</b><span>One arrow per round. Pure precision.</span></a></li>
+<li><a href="/games/tank-duel/"><span class="ic" aria-hidden="true">💥</span><b>Tank Duel</b><span>Angle, power, wind. Hit the other tank.</span></a></li>
+<li><a href="/games/mini-golf/"><span class="ic" aria-hidden="true">⛳</span><b>Mini Golf</b><span>Bank it. Thread it. Sink it.</span></a></li>
+</ul>
+
+<footer>
+<a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/support">Support</a><a href="/delete-account">Delete account</a><a href="https://bbyself.com/en/custom-development">Made by BBySelf – get your own app built</a>
+<p>Tim Enersen (enkeltpersonforetak), org.nr. 922660476, Norway · <a href="mailto:tim.app.maria@gmail.com">tim.app.maria@gmail.com</a></p>
+</footer>
+</main>
+</body>
+</html>
