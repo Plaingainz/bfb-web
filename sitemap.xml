@@ -2,9 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://bestfriendbattle.com/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://bestfriendbattle.com/"/>
     <xhtml:link rel="alternate" hreflang="no" href="https://bestfriendbattle.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://bestfriendbattle.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://bestfriendbattle.com/da/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bestfriendbattle.com/"/>
   </url>
   <url>
@@ -100,9 +102,11 @@
   </url>
   <url>
     <loc>https://bestfriendbattle.com/no/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://bestfriendbattle.com/"/>
     <xhtml:link rel="alternate" hreflang="no" href="https://bestfriendbattle.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://bestfriendbattle.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://bestfriendbattle.com/da/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bestfriendbattle.com/"/>
   </url>
   <url>
@@ -207,5 +211,23 @@
   </url>
   <url>
     <loc>https://bestfriendbattle.com/delete-account/</loc>
+  </url>
+  <url>
+    <loc>https://bestfriendbattle.com/sv/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bestfriendbattle.com/"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://bestfriendbattle.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://bestfriendbattle.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://bestfriendbattle.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bestfriendbattle.com/"/>
+  </url>
+  <url>
+    <loc>https://bestfriendbattle.com/da/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bestfriendbattle.com/"/>
+    <xhtml:link rel="alternate" hreflang="no" href="https://bestfriendbattle.com/no/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://bestfriendbattle.com/sv/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://bestfriendbattle.com/da/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bestfriendbattle.com/"/>
   </url>
 </urlset>
